@@ -24,6 +24,7 @@
 | W05 | [`Week05/`](Week05) | 동적 모드 분해 DMD (Ch.7.1–7.2, ℓ₁·CVX 보충) | 1. 원기둥 후류 DMD(r=21) 그림 5·표 재현 + CVX 설치 확인(`w05_cvx_check.m`)과 Code 3.2 ℓ₁ 풀이 비교 · 3. CNT 공진기 과도응답의 지연좌표 DMD — SVHT 랭크, 고유값→주파수·감쇠비(선형화·Hill–Floquet 대조), 외삽, 한계 |
 | W06 | [`Week06/`](Week06) | Koopman 연산자 · 확장 DMD (Ch.7.4–7.5) | 1. (7.82) 계의 사전 D1–D4 eDMD(표 5·그림 11–12) · 2. 배포 풀이 오류 6건 · 3. CNT 공진기 과도응답의 eDMD — 가진 고조파·Floquet 지수 복원, 닫히지 않는 항, 여러 끌개 한계 |
 | W07 | [`Week07/`](Week07) | SINDy · HAVOK (§7.3, §7.5) | 1. b02 cubic oscillator에서 DMD·eDMD·SINDy의 new IC 오차와 λ 다섯 값의 항 수 표, b03 Lorenz(Code 7.5) p.278 출력표·new IC 오차 재현, 손계산 예 1·3 검산 · 3. CNT 공진기 과도응답(W06 경우 A)에 SINDy — derivative 두 가지(중심차분/평활)×잡음 비교, library 근거(다항×고조파 vs 물리항 포함), λ sweep knee + 훈련 밖 IC 검증, W06 DMD·eDMD와 표 3 비교, x(t) 하나의 HAVOK |
+| W13 | [`Week13/`](Week13) | SSM I — data에서 구하는 2D SSM (Haller §3.1, §5.1; Cenedese 2022) | 3. demo 재현(표 3·4, 그림 2·3) · 4. tcut 표 · 5. 3차/2차 제거 NMTE · 6. noise별 계수 민감도 · 7. 절차 한 쪽 정리 · 8. CNT 공진기의 Step 1–3(fixed point·d·delay embedding)과 적용 한계 |
 
 ### Week02 — SVD · POD
 - `W02_SVD_POD.ipynb` — 과제 1회차 Part A
@@ -48,6 +49,9 @@
 - `W07_SINDy_HAVOK.ipynb` — 과제 3회차 Part A (문항 2 제외)
 - 같은 CNT 모델의 강제 과도응답에 물리항 F = V²/(y_PI−x)^0.68을 후보로 넣은 library로 SINDy를 돌리면 7항으로 운동방정식이 계수까지 복원되고(test 오차 10⁻⁶, 훈련 밖 큰 진폭에서도 10⁻⁵), 다항 library(50열)는 전기력 급수 절단 때문에 sparse하지 않아 외삽에 실패. HAVOK은 x(t) 하나로 iΩ_d(주기해)와 Floquet 쌍 −0.084 ± 3.394i(W06과 일치)를 되찾음. 외부 데이터 불필요(식을 적분해 생성).
 
+### Week13 — SSM I: data에서 구하는 2D SSM
+- `W13_SSM.ipynb` — 과제 5회차 (따라 하기 3–6, 연구노트 7–8; 복습 문항 1·2 제외)
+- 강의 demo(`demo_w13_ssm_from_data.m`)를 numpy로 옮겨 두 spring의 질량 ring-down에서 SVD + least squares 두 번으로 SSM을 맞추고 노트의 표 3·4를 재현(α −0.6235, NMTE 0.22 % vs linear 8.6 %). tcut·다항 차수·측정 noise가 결과를 어떻게 틀어뜨리는지 표로 정리(noise에는 R의 3차 계수가 먼저 흔들림). CNT 공진기에 Step 1–3을 적용: fixed point는 정전 처짐 x_eq = 0.0395(pull-in saddle 0.489), 1-DOF 모델은 d = 2 = n, 센서가 x(t) 하나라 delay embedding p = 5 필요 — 실제로 돌려 NMTE 0.15 %·softening backbone 확인. FRC·isola(forced 응답)는 14주차 Step 7–9의 몫. 외부 데이터 불필요(식을 적분해 생성).
 ## 실행 환경
 
 - Python 3.10+, `numpy` · `scipy` · `pandas` · `matplotlib` (추가 패키지 없이 실행되도록 LASSO · STLSQ · k-겹 CV · AIC/BIC를 직접 구현)
